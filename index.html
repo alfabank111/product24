@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Продуктовый магазин — Свежие продукты</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Manrope',sans-serif;
+background:#f7f7f5;
+color:#111;
+line-height:1.5;
+}
+
+.container{
+width:90%;
+max-width:1250px;
+margin:auto;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 0;
+position:sticky;
+top:0;
+background:#f7f7f5;
+z-index:1000;
+border-bottom:1px solid #ececec;
+}
+
+.logo{
+font-size:30px;
+font-weight:800;
+color:#2e7d32;
+}
+
+nav{
+display:flex;
+gap:28px;
+}
+
+nav a{
+text-decoration:none;
+color:#111;
+font-weight:600;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#2e7d32;
+}
+
+.phone{
+font-weight:700;
+color:#2e7d32;
+}
+
+.hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+padding:80px 0;
+}
+
+.hero h1{
+font-size:68px;
+line-height:1.1;
+margin-bottom:25px;
+}
+
+.hero span{
+color:#2e7d32;
+}
+
+.hero p{
+font-size:19px;
+color:#666;
+margin-bottom:35px;
+max-width:520px;
+}
+
+.btn{
+display:inline-block;
+padding:18px 38px;
+background:#2e7d32;
+color:white;
+text-decoration:none;
+border-radius:14px;
+transition:0.3s;
+font-weight:700;
+}
+
+.btn:hover{
+opacity:0.85;
+}
+
+.hero img{
+width:100%;
+height:620px;
+object-fit:cover;
+border-radius:32px;
+}
+
+.quick-links{
+padding:30px 0 70px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+}
+
+.quick{
+background:white;
+padding:35px;
+border-radius:24px;
+transition:0.3s;
+text-align:center;
+}
+
+.quick:hover{
+transform:translateY(-5px);
+}
+
+.quick h3{
+margin-bottom:12px;
+font-size:22px;
+}
+
+.quick p{
+color:#666;
+}
+
+.section-title{
+font-size:50px;
+margin-bottom:18px;
+text-align:center;
+}
+
+.section-sub{
+text-align:center;
+color:#666;
+margin-bottom:50px;
+}
+
+.catalog{
+padding:70px 0;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:24px;
+overflow:hidden;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:260px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card h3{
+margin-bottom:10px;
+font-size:24px;
+}
+
+.price{
+color:#2e7d32;
+font-weight:700;
+}
+
+.about{
+padding:100px 0;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+height:520px;
+object-fit:cover;
+border-radius:32px;
+}
+
+.about h2{
+font-size:52px;
+margin-bottom:25px;
+}
+
+.about p{
+font-size:18px;
+color:#666;
+margin-bottom:20px;
+}
+
+.benefits{
+display:flex;
+flex-direction:column;
+gap:16px;
+margin-top:25px;
+}
+
+.benefit{
+background:white;
+padding:18px;
+border-radius:14px;
+font-weight:600;
+}
+
+.delivery{
+padding:80px 0;
+}
+
+.delivery-box{
+background:white;
+padding:50px;
+border-radius:32px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.delivery-box img{
+width:100%;
+height:400px;
+object-fit:cover;
+border-radius:24px;
+}
+
+.delivery-box h2{
+font-size:46px;
+margin-bottom:20px;
+}
+
+.delivery-box p{
+font-size:18px;
+color:#666;
+margin-bottom:20px;
+}
+
+.form-section{
+padding:100px 0;
+}
+
+.form-box{
+background:white;
+padding:50px;
+border-radius:32px;
+max-width:760px;
+margin:auto;
+}
+
+.form-box h2{
+font-size:44px;
+margin-bottom:20px;
+text-align:center;
+}
+
+.form-box p{
+text-align:center;
+color:#666;
+margin-bottom:35px;
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+input,
+textarea{
+padding:18px;
+border:1px solid #ddd;
+border-radius:14px;
+font-size:16px;
+font-family:'Manrope',sans-serif;
+}
+
+button{
+padding:18px;
+border:none;
+background:#2e7d32;
+color:white;
+border-radius:14px;
+font-size:16px;
+cursor:pointer;
+font-weight:700;
+transition:0.3s;
+}
+
+button:hover{
+opacity:0.85;
+}
+
+.contacts{
+padding:80px 0;
+}
+
+.contact-box{
+background:white;
+padding:50px;
+border-radius:32px;
+}
+
+.contact-box h2{
+font-size:44px;
+margin-bottom:25px;
+}
+
+.contact-box p{
+font-size:18px;
+margin-bottom:14px;
+color:#555;
+}
+
+.map{
+margin-top:30px;
+overflow:hidden;
+border-radius:24px;
+}
+
+.map iframe{
+width:100%;
+height:350px;
+border:none;
+}
+
+footer{
+padding:45px 0;
+text-align:center;
+margin-top:70px;
+border-top:1px solid #ddd;
+color:#777;
+}
+
+@media(max-width:950px){
+
+.hero,
+.about,
+.delivery-box{
+grid-template-columns:1fr;
+}
+
+.cards,
+.quick-links{
+grid-template-columns:1fr 1fr;
+}
+
+.hero h1{
+font-size:50px;
+}
+
+}
+
+@media(max-width:650px){
+
+nav{
+display:none;
+}
+
+.cards,
+.quick-links{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+.section-title{
+font-size:36px;
+}
+
+.hero img{
+height:400px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<div class="logo">
+ПРОДУКТЫ 24
+</div>
+
+<nav>
+<a href="#home">Главная</a>
+<a href="#catalog">Каталог</a>
+<a href="#about">О магазине</a>
+<a href="#delivery">Доставка</a>
+<a href="#form">Заказ</a>
+<a href="#contacts">Контакты</a>
+</nav>
+
+<div class="phone">
+8 (928) 194-47-09
+</div>
+
+</header>
+
+<section class="hero" id="home">
+
+<div>
+
+<h1>
+Свежие продукты
+<span>каждый день</span>
+</h1>
+
+<p>
+Продуктовый магазин с большим ассортиментом:
+овощи, фрукты, молочная продукция,
+бакалея, напитки и товары для дома.
+</p>
+
+<a href="#catalog" class="btn">
+Смотреть каталог
+</a>
+
+</div>
+
+<div>
+
+<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<section class="quick-links">
+
+<div class="quick">
+<h3>Свежие продукты</h3>
+<p>Ежедневное поступление товаров.</p>
+</div>
+
+<div class="quick">
+<h3>Низкие цены</h3>
+<p>Доступная стоимость без переплат.</p>
+</div>
+
+<div class="quick">
+<h3>Большой выбор</h3>
+<p>Продукты для всей семьи.</p>
+</div>
+
+<div class="quick">
+<h3>Удобное расположение</h3>
+<p>Магазин рядом с домом.</p>
+</div>
+
+</section>
+
+<section class="catalog" id="catalog">
+
+<h2 class="section-title">
+Популярные категории
+</h2>
+
+<p class="section-sub">
+Только свежая и качественная продукция
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+<h3>Овощи</h3>
+<p class="price">от 49 ₽</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+<h3>Фрукты</h3>
+<p class="price">от 79 ₽</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+<h3>Молочная продукция</h3>
+<p class="price">от 69 ₽</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+<h3>Бакалея</h3>
+<p class="price">от 39 ₽</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="about" id="about">
+
+<div>
+
+<img src="https://images.unsplash.com/photo-1516594798947-e65505dbb29d?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+<div>
+
+<h2>
+О нашем магазине
+</h2>
+
+<p>
+Мы предлагаем широкий ассортимент
+качественных продуктов для всей семьи.
+Работаем для жителей хутора Веселый Гай
+и ближайших районов.
+</p>
+
+<div class="benefits">
+
+<div class="benefit">
+✔ Свежие овощи и фрукты
+</div>
+
+<div class="benefit">
+✔ Натуральная молочная продукция
+</div>
+
+<div class="benefit">
+✔ Продукты российских производителей
+</div>
+
+<div class="benefit">
+✔ Вежливое обслуживание
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="delivery" id="delivery">
+
+<div class="delivery-box">
+
+<div>
+
+<h2>
+Быстрый заказ продуктов
+</h2>
+
+<p>
+Оформите заявку на продукты
+и уточните наличие товаров по телефону.
+</p>
+
+<a href="#form" class="btn">
+Оформить заказ
+</a>
+
+</div>
+
+<div>
+
+<img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</div>
+
+</section>
+
+<section class="form-section" id="form">
+
+<div class="form-box">
+
+<h2>
+Оставить заявку
+</h2>
+
+<p>
+Заполните форму и мы свяжемся с вами
+</p>
+
+<form>
+
+<input type="text" placeholder="Ваше имя" required>
+
+<input type="tel" placeholder="Телефон" required>
+
+<input type="email" placeholder="Электронная почта">
+
+<textarea rows="5" placeholder="Комментарий к заказу"></textarea>
+
+<button type="submit">
+Отправить заявку
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<section class="contacts" id="contacts">
+
+<div class="contact-box">
+
+<h2>
+Контакты
+</h2>
+
+<p>
+<strong>ИП:</strong>
+САСИНА ИРИНА АНАТОЛЬЕВНА
+</p>
+
+<p>
+<strong>ИНН:</strong>
+611200766823
+</p>
+
+<p>
+<strong>Адрес:</strong>
+х. Веселый Гай, ул. Ермака 47
+</p>
+
+<p>
+<strong>График работы:</strong><br>
+Пн-Пт: 9:00–20:00<br>
+Сб-Вс: выходной
+</p>
+
+<p>
+<strong>Телефон:</strong>
+8 (928) 194-47-09
+</p>
+
+<div class="map">
+
+<iframe
+src="https://maps.google.com/maps?q=Ростовская%20область%20Веселый%20Гай%20Ермака%2047&t=&z=15&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Продукты 24 — Все права защищены
+
+</footer>
+
+</div>
+
+</body>
+</html>
